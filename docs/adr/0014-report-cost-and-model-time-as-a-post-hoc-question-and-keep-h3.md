@@ -28,7 +28,9 @@ to build its stores, the baseline battery's seconds left out. This is how it is 
   mentions cost or time per rule. Three things came after both runs: leaving out the battery's
   seconds, which #53 charges to the settlement rule; the shares and multiples; and asking about cost
   and time as a question in the paper. The figures are in the second run's write-up ("Cost", "Model
-  time per rule").
+  time per rule"). The write-up gives each rule's time with and without the battery's seconds, and
+  both counts are under a tenth. Whichever count the paper reports, it says whether the seconds of
+  the data checks are in.
 - **"Same accuracy" only with its cause.** It is stated only as following from identical stores, and
   only for these two runs. The measured accuracies differ by run-to-run noise: over all defect
   probes in the second run, 0.741 for the settlement rule and 0.778 for the confidence rule.
@@ -48,10 +50,10 @@ neither.
   results is the same path, and both freezes are public.
 - **Report cost and time as a result with no label.** Rejected: a reader could take a comparison
   made after the results for a registered one.
-- **Open with the headline and its untested result, and keep cost as a figure with no question about
-  it,** as the paper did before 2026-12-01. Rejected: H3 was not tested in either freeze, so the
-  headline has no result of its own to open with. The paper opens with the descriptive result it
-  has, asked as a question, labelled post hoc and kept apart from H3 and the headline.
+- **Keep cost as a figure with no question about it,** as the paper did before 2026-12-01. Rejected:
+  H3 was not tested in either freeze, so the headline has no result of its own, and the comparison
+  of cost and time is now the paper's main message. It is asked as a question, labelled post hoc and
+  kept apart from H3 and the headline.
 
 ## Consequences
 
