@@ -405,6 +405,59 @@ costs nothing. The 10-sample column reproduces `descriptive.cost.method` in both
 injection), and even with two samples the confidence rule's method would have cost two to four times
 the settlement rule's.
 
+**Model time per rule (post hoc, #176).** Computed after both runs (2026-12-01), so this is not a
+registered result (ADR 0014). Both runs' `summary.json` give each rule's method cost in seconds
+(`descriptive.cost.method`, `seconds_total`). The lead planned these seconds on 2026-10-22, before
+the first run (#53). The aim was "to report whether the settlement rule costs more or less than the
+confidence rule, in money and in time", with the seconds "descriptive only, with no test", since
+they depend on Bedrock's load. PR #142 added them to the summary before the first run's first call.
+Neither freeze note mentions cost or time per rule. Two things came after both runs: leaving out the
+battery's seconds, and the shares and multiples below.
+
+A rule's model time is the summed `duration_s`, each record's wall time, of the records the rule
+needs to build its stores (#53). For the settlement rule that is sample 1 on each database (two
+databases in the first run, one in the second). For the confidence rule it is samples 1 to 10 and
+their judgements; a judgement record holds its three judge calls. Model time covers choosing the
+claims only. The baseline battery calls no model, so its seconds are left out (`battery_s`: 5.3
+seconds in the first run, 2.7 in the second). `seconds_total` charges the battery to the settlement
+rule (#53). So the settlement rule's model time is its `seconds_total` minus its `battery_s`, and
+the confidence rule's is its `seconds_total`.
+
+In the table, the settlement rule's share is its model time over the confidence rule's, and the
+confidence rule's multiple is the inverse. The last column adds the battery back, as #53 counts it:
+the settlement rule's `seconds_total` over the confidence rule's.
+
+| Run, variant | Settlement rule (minutes) | Confidence rule (minutes) | Settlement's share | Confidence's multiple | Share with the battery |
+|---|---|---|---|---|---|
+| first, `confident` | 6.70 | 76.08 | 8.8% | 11.4× | 8.9% |
+| first, `abstain` | 4.14 | 74.49 | 5.6% | 18.0× | 5.7% |
+| second, `confident` | 2.59 | 47.79 | 5.4% | 18.5× | 5.5% |
+| second, `abstain` | 2.10 | 51.10 | 4.1% | 24.4× | 4.2% |
+
+The confidence rule's minutes and the last column reproduce `descriptive.cost.method` in both runs'
+`summary.json`. So "under a tenth" holds for time in every row, with or without the battery, as it
+does for method cost. Each time multiple is larger than the matching cost ratio (10.5×, 14.7×, 15.9×
+and 18.5×, in this table's order).
+
+Counted from the results files (`results/thin/2026-10-24-66a86cb.jsonl` and
+`results/second/2026-11-09-ab11a48.jsonl`):
+
+- **The calls ran one at a time.** In each run, the summed `duration_s` of all `sample`, `judgement`
+  and `answer` records is within five seconds of the run's elapsed time, from its `start` record to
+  its `complete` record (235.16 against 235.22 minutes in the first run, 165.96 against 166.03 in
+  the second). Claim writing and judging use no tools and run no SQL, so a rule's model time is time
+  the run spent waiting for the model. Sent in parallel, the same calls could take less elapsed
+  time.
+- **No judge call was re-sent:** every `judgement` record has `resent` 0 (40 in the first run, 59 in
+  the second).
+
+Counting the answers too, which both rules pay for (`descriptive.cost.answering`, `seconds_total`),
+and leaving the battery out, the settlement rule took about a fifth of the confidence rule's time
+under `confident` (19.7% in the first run, 19.8% in the second) and about a sixth under `abstain`
+(16.0% and 15.9%). For cost, the same count gives about half, since the confidence rule cost about
+twice as much (above). An answer's time also includes the agent's own SQL queries (#53), so this
+time is not model time alone.
+
 ## Disclosures
 
 The freeze note lists 14 disclosures (`freeze/NOTE_2.md`, "Disclosures"); they are not repeated

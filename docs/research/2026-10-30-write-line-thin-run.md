@@ -62,7 +62,7 @@ but it cannot support a claim about which rule is better. A second freeze with t
 ### The question
 
 When an AI agent keeps notes about a database for later use, which notes may it write on its own, and
-which should a person write? The write line compares two answers to this at the same cost. Both
+which should a person write? The write line compares two answers to this at matched asks. Both
 answers let a person write the same number of notes; they differ in which ones. The data is real
 (a public benchmark), but the problems in it were planted by us, so the true answer is known.
 
